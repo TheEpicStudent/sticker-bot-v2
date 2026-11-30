@@ -20,10 +20,7 @@
         "PUBLIC_SLACK_CHANNELS",
         "DATABASE_URL",
         "JWT_SIGNING_SECRET",
-        "BASE_URL",
-        "EMOJI_CACHE_UPDATE_TOKEN",
-        "PUBLIC_EMOJI_CACHE_GET_URL",
-        "EMOJI_CACHE_UPDATE_URL"
+        "BASE_URL"
       ]
     },
     "dev": {
