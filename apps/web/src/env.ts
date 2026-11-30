@@ -4,12 +4,6 @@ const required = (value: string | undefined) => {
   if (!value) throw new Error("A required environment variable is missing");
   return value;
 };
-const httpsURL = (value: string | undefined) => {
-  const url = new URL(required(value));
-  if (url.protocol !== "https:" || url.username || url.password)
-    throw new Error("Expected an HTTPS URL without credentials");
-  return url.href;
-};
 
 export const variables = defineEnvVars({
   JWT_SIGNING_SECRET: {
@@ -43,6 +37,7 @@ export const variables = defineEnvVars({
   },
   SLACK_CLIENT_ID: { schema: required },
   SLACK_CLIENT_SECRET: { schema: required },
+  SLACK_BOT_TOKEN: { schema: required },
   SLACK_TEAM: { schema: required },
   PUBLIC_SLACK_CHANNELS: { schema: required, public: true },
   PUBLIC_SLACK_TEAM_DOMAIN: {
@@ -54,5 +49,4 @@ export const variables = defineEnvVars({
     },
     public: true,
   },
-  PUBLIC_EMOJI_CACHE_GET_URL: { schema: httpsURL, public: true },
 });

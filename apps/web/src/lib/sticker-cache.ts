@@ -1,5 +1,3 @@
-import { PUBLIC_EMOJI_CACHE_GET_URL } from "$app/env/public";
-
 const cache = new Map<string, string>();
 const pending = new Map<
   string,
@@ -17,10 +15,10 @@ async function flush() {
   const names = [...queue].slice(0, 100);
   names.forEach((name) => queue.delete(name));
   try {
-    const response = await fetch(PUBLIC_EMOJI_CACHE_GET_URL, {
+    const response = await fetch("/app/api/emoji", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(names),
+      body: JSON.stringify({ names }),
       signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok)
